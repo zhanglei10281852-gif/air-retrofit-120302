@@ -1,0 +1,207 @@
+{
+  "events": [
+    {
+      "receivedAt": 62,
+      "device": "A",
+      "type": "measure",
+      "payload": {
+        "id": "base7",
+        "from": 31,
+        "to": 61,
+        "mode": "production-X",
+        "output": [
+          96,
+          100
+        ],
+        "pBar": [
+          6.2,
+          6.3
+        ],
+        "flow": [
+          15,
+          17
+        ],
+        "stationKw": [
+          28,
+          32
+        ],
+        "dewpointMarginC": 7
+      }
+    },
+    {
+      "receivedAt": 78,
+      "device": "B",
+      "type": "run",
+      "payload": {
+        "job": "P7",
+        "status": "pressurized",
+        "at": 74
+      }
+    },
+    {
+      "receivedAt": 96,
+      "device": "VA",
+      "type": "isolate",
+      "payload": {
+        "job": "T8",
+        "state": "moving",
+        "at": 95
+      }
+    },
+    {
+      "receivedAt": 103,
+      "device": "A",
+      "type": "measure",
+      "payload": {
+        "id": "post7",
+        "from": 74,
+        "to": 101,
+        "mode": "production-X",
+        "output": [
+          98,
+          101
+        ],
+        "pBar": [
+          6.1,
+          6.3
+        ],
+        "flow": [
+          11,
+          12
+        ],
+        "stationKw": [
+          22,
+          26
+        ],
+        "dewpointMarginC": 5
+      }
+    },
+    {
+      "receivedAt": 110,
+      "device": "VB",
+      "type": "position",
+      "payload": {
+        "job": "P7",
+        "state": "half-open",
+        "at": 102
+      }
+    },
+    {
+      "receivedAt": 117,
+      "device": "VA",
+      "type": "isolate",
+      "payload": {
+        "job": "T8",
+        "state": "fault",
+        "at": 115
+      }
+    },
+    {
+      "receivedAt": 129,
+      "device": "account",
+      "type": "claim",
+      "payload": {
+        "voucher": "S7",
+        "basedOn": "post7",
+        "amount": 4,
+        "state": "partly-used",
+        "at": 125
+      }
+    },
+    {
+      "receivedAt": 136,
+      "device": "A",
+      "type": "measure",
+      "payload": {
+        "id": "post7r",
+        "replaces": "post7",
+        "from": 74,
+        "to": 101,
+        "mode": "production-Y",
+        "output": [
+          78,
+          84
+        ],
+        "pBar": [
+          6.1,
+          6.3
+        ],
+        "flow": [
+          11,
+          12
+        ],
+        "stationKw": [
+          22,
+          26
+        ],
+        "dewpointMarginC": 5
+      }
+    },
+    {
+      "receivedAt": 145,
+      "device": "A",
+      "type": "measure",
+      "payload": {
+        "id": "short8",
+        "from": 127,
+        "to": 141,
+        "mode": "production-X",
+        "output": [
+          96,
+          102
+        ],
+        "pBar": [
+          6.2,
+          6.3
+        ],
+        "flow": [
+          13,
+          14
+        ],
+        "stationKw": [
+          24,
+          27
+        ],
+        "dewpointMarginC": 6
+      }
+    },
+    {
+      "receivedAt": 158,
+      "device": "VA",
+      "type": "isolate",
+      "payload": {
+        "job": "T8",
+        "state": "open-confirmed",
+        "at": 155
+      }
+    },
+    {
+      "receivedAt": 176,
+      "device": "C",
+      "type": "measure",
+      "payload": {
+        "id": "c7",
+        "from": 145,
+        "to": 171,
+        "mode": "production-X",
+        "output": [
+          97,
+          101
+        ],
+        "pBar": [
+          6.15,
+          6.25
+        ],
+        "flow": [
+          12,
+          13
+        ],
+        "stationKw": [
+          24,
+          28
+        ],
+        "dewpointMarginC": 6
+      }
+    }
+  ]
+}

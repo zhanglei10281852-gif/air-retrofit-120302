@@ -1,0 +1,75 @@
+{
+  "branches": {
+    "A": {
+      "path": [
+        "trunk",
+        "VA"
+      ],
+      "minBar": 5.8,
+      "maxFlowNm3Min": 19
+    },
+    "B": {
+      "path": [
+        "trunk",
+        "VB"
+      ],
+      "minBar": 6.1,
+      "maxFlowNm3Min": 22
+    },
+    "C": {
+      "path": [
+        "back",
+        "VC"
+      ],
+      "minBar": 5.4,
+      "maxFlowNm3Min": 12
+    }
+  },
+  "trunk": {
+    "maxFlowNm3Min": 35,
+    "minDewpointMarginC": 4,
+    "settleS": 12,
+    "isolationS": 9
+  },
+  "jobs": {
+    "P7": {
+      "branch": "B",
+      "mustHold": [
+        70,
+        190
+      ],
+      "floorBar": 6.2
+    },
+    "T8": {
+      "branch": "A",
+      "earliest": 94,
+      "latest": 218,
+      "steadyS": 29
+    },
+    "T9": {
+      "branch": "A",
+      "earliest": 165,
+      "latest": 274,
+      "steadyS": 26
+    }
+  },
+  "contract": {
+    "refMode": "production-X",
+    "productionTolerance": [
+      95,
+      105
+    ],
+    "pressureMatchBar": 0.2,
+    "minimumComparableS": 25,
+    "replacementSlots": [
+      [
+        196,
+        233
+      ],
+      [
+        244,
+        280
+      ]
+    ]
+  }
+}
