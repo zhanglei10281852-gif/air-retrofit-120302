@@ -7,6 +7,9 @@
     "node": "22.x"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "start": "node src/server.mjs",
+    "demo": "node demo/walkthrough.mjs",
+    "inspect": "node inspect-inputs.mjs"
   }
 }

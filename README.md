@@ -19,4 +19,29 @@ node inspect-inputs.mjs
 npm test
 ```
 
-现有测试检查载荷读取、备用目录及坏记录提示。设备动作由本地合成数据和仿真定义。
+现有测试检查载荷读取、备用目录及坏记录提示，并覆盖对照、试验、预约、额度与 HTTP 接口。设备动作由本地合成数据和仿真定义。
+
+## 服务
+
+`npm start` 起本地 HTTP 服务（默认 8080，`PORT` 可改），读 `inputs/`，安全相关动作只写内存，不回写资料。
+
+- `GET /api/site`：设备能力、场地图、共享干管与合同范围，附读取问题。
+- `GET /api/audit`：来件有效集、修前修后对照、试验窗口、额度复核与影响面。
+- `GET /api/trials`：三场试验的窗口、状态、保压核实与下一步。
+- `POST /api/trials/:job/report`：回报阀位（moving / closed-confirmed / open-confirmed / fault / stuck / half-open）。
+- `POST /api/trials/:job/control`：`arm` → `begin` → `sample` → `finish`；非法推进返回 409。
+- `POST /api/trials/:job/control` 也接受 `simulate-isolation`、`abort`、`dispose-claim`。
+- `POST /api/hold-pressure`：保压支路实测压力，低于承诺即阻断。
+- `GET /api/trials/:job/settle`：把采样来件对到同支路、核定模式的修前基准。
+- `GET /api/appointments/free?from=&to=`、`POST /api/appointments`：下一场维修的空余段与预订。
+- `POST /api/claims/dispose`：额度处置，`mode` 为 `replacement`（转替代工况）或 `revise`（修订后补测）。
+- `POST /api/parts`：受理新部位 / 新班次。
+- `GET /api/state`、`POST /api/reset`：模拟站台账与复位。
+
+## 走查
+
+```sh
+npm run demo
+```
+
+依次呈现：原始审计 → 额度复核 → 试验窗口 → 补现场回报后完成一次试验 → 预约被拦与改约 → 新部位受理。
